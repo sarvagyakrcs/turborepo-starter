@@ -7,8 +7,14 @@ import { MenuIcon, SearchIcon, ShoppingCartIcon, User2Icon, XIcon } from 'lucide
 import { useIsMobile } from '@/hooks/use-mobile'
 import { cn } from '@workspace/ui/lib/utils'
 import FlyoutSection from './flyout'
+import UserButton from '../user-button'
+import { User } from 'better-auth'
 
-const Navbar = () => {
+type Props = {
+    user: User | null
+}
+
+const Navbar = ({ user }: Props) => {
     const isMobile = useIsMobile({ breakpoint: 1024 })
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const [isFlyoutOpen, setIsFlyoutOpen] = useState<boolean>(false);
@@ -32,7 +38,7 @@ const Navbar = () => {
                         ? isMenuOpen
                             ? <XIcon onClick={() => setIsMenuOpen(false)} size={20} className='stroke-1' />
                             : <MenuIcon onClick={() => setIsMenuOpen(true)} size={20} className='stroke-1' />
-                        : <User2Icon size={20} className='stroke-1' />
+                        : <UserButton user={user} setIsFlyoutOpen={setIsFlyoutOpen} />
                     }
                 </div>
             </nav>

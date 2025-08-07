@@ -1,0 +1,28 @@
+{
+    "name": "@workspace/auth",
+    "type": "module",
+    "scripts": {
+        "build": "tsc"
+    },
+    "exports": {
+        "./src/*": "./src/*.ts"
+    },
+    "dependencies": {
+        "@workspace/db": "workspace:*",
+        "auth": "^1.2.3",
+        "axios": "^1.11.0",
+        "better": "^0.1.0",
+        "better-auth": "^1.3.4",
+        "dotenv": "^17.2.1",
+        "drizzle-orm": "^0.44.4",
+        "pg": "^8.16.3",
+        "zod": "^3.25.76"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "@types/pg": "^8.15.5",
+        "@workspace/typescript-config": "workspace:*",
+        "tsx": "^4.20.3",
+        "typescript": "latest"
+    }
+}

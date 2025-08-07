@@ -1,0 +1,26 @@
+{
+  "name": "@workspace/db",
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "exports": {
+    "./src/*": "./src/*.ts",
+    "./drizzle.config": "./drizzle.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.15.5",
+    "@workspace/typescript-config": "workspace:*",
+    "drizzle-kit": "^0.31.4",
+    "tsx": "^4.20.3",
+    "typescript": "latest"
+  },
+  "dependencies": {
+    "add": "^2.0.6",
+    "dotenv": "^17.2.1",
+    "drizzle-orm": "^0.44.4",
+    "pg": "^8.16.3",
+    "pnpm": "^10.14.0"
+  }
+}
